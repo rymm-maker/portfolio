@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rym Meddour — Portfolio | IA, Data &amp; Architecture Digitale</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <style>
+    :root {
+      --bg: #0e0b12;
+      --bg-2: #16111d;
+      --surface: rgba(26, 20, 34, 0.72);
+      --surface-hover: rgba(36, 28, 47, 0.88);
+      --border: rgba(235, 205, 175, 0.16);
+      --border-strong: rgba(235, 205, 175, 0.38);
+      --text: #faf6f0;
+      --muted: #b8aea6;
+      --accent: #e6be9a;
+      --accent-2: #d89a9e;
+      --btn-text: #120e17;
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    body.light-mode {
+      --bg: #faf6f1;
+      --bg-2: #f3ece3;
+      --surface: rgba(255, 252, 248, 0.82);
+      --surface-hover: rgba(255, 255, 255, 0.96);
+      --border: rgba(120, 88, 66, 0.16);
+      --border-strong: rgba(154, 108, 76, 0.38);
+      --text: #1e181d;
+      --muted: #665a5e;
+      --accent: #9e6b43;
+      --accent-2: #b56c74;
+      --btn-text: #faf6f1;
+      --shadow: 0 20px 50px rgba(84, 58, 42, 0.10);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(230, 190, 154, 0.11), transparent 40%),
+        radial-gradient(circle at 88% 22%, rgba(216, 154, 158, 0.10), transparent 42%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      transition: background 0.45s ease, color 0.35s ease;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      background: rgba(14, 11, 18, 0.75);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.4s ease;
+    }
+    body.light-mode header {
+      background: rgba(250, 246, 241, 0.82);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 14px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 700;
+      font-size: 1.32rem;
+      letter-spacing: -0.01em;
+    }
+    .brand-monogram {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #1b1523, #2b2033);
+      border: 1.5px solid var(--accent);
+      display: grid;
+      place-items: center;
+      font-size: 0.92rem;
+      color: #faf6f0;
+      font-weight: 700;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .nav-links a { transition: color 0.2s ease; }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .chip-btn {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .chip-btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    /* Hero */
+    .hero-wrap {
+      position: relative;
+      padding: 62px 0 48px;
+    }
+    #hero-canvas {
+      position: absolute;
+      top: 0;
+      right: -40px;
+      width: 440px;
+      height: 440px;
+      pointer-events: none;
+      opacity: 0.65;
+      z-index: 0;
+    }
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.38fr 0.82fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 15px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      margin-bottom: 20px;
+    }
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+    h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.5rem, 5vw, 3.6rem);
+      line-height: 1.08;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+    .hero-accent {
+      font-style: italic;
+      background: linear-gradient(120deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-lead {
+      color: var(--muted);
+      font-size: 1.03rem;
+      max-width: 56ch;
+      margin-bottom: 26px;
+    }
+    .hero-lead strong { color: var(--text); font-weight: 600; }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.25s ease;
+      cursor: pointer;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: var(--btn-text);
+      box-shadow: 0 12px 28px rgba(216, 154, 158, 0.24);
+    }
+    .btn-glass {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+    }
+    .btn-glass:hover { border-color: var(--accent); }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* Profile & QR Card */
+    .identity-card {
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border-strong);
+      border-radius: 26px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .photo-ring {
+      width: 132px;
+      height: 132px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    }
+    .photo-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+      background: #1b1523;
+    }
+    .photo-fallback {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #1b1523;
+      display: none;
+      place-items: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #f3d5b5;
+    }
+    .id-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .id-role {
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 500;
+      margin: 4px 0 18px;
+    }
+    .qr-card {
+      background: #ffffff;
+      padding: 12px 14px 10px;
+      border-radius: 16px;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+    }
+    .qr-label {
+      color: #141118;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    /* Section Headings */
+    section { padding: 48px 0; }
+    .sec-header {
+      margin-bottom: 28px;
+    }
+    .sec-kicker {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.9rem, 3.2vw, 2.4rem);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    /* Flagship NOVARYX */
+    .novaryx-banner {
+      background: linear-gradient(145deg, rgba(35, 25, 44, 0.84), rgba(20, 16, 26, 0.92));
+      border: 1px solid var(--border-strong);
+      border-radius: 26px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    body.light-mode .novaryx-banner {
+      background: linear-gradient(145deg, rgba(255, 251, 246, 0.95), rgba(244, 234, 223, 0.92));
+    }
+    .nov-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .nov-tag {
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: rgba(230, 190, 154, 0.16);
+      border: 1px solid var(--border-strong);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .novaryx-banner h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.7rem;
+      margin-bottom: 10px;
+    }
+    .novaryx-banner p {
+      color: var(--muted);
+      max-width: 72ch;
+      margin-bottom: 18px;
+    }
+    .novaryx-banner p strong { color: var(--text); }
+
+    /* Experience Cards (Value-driven layout) */
+    .exp-stack {
+      display: grid;
+      gap: 18px;
+    }
+    .exp-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px 28px;
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+    .exp-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+    }
+    .exp-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .exp-card h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.42rem;
+      font-weight: 700;
+    }
+    .exp-badge {
+      font-size: 0.78rem;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(230, 190, 154, 0.14);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .exp-org {
+      font-size: 0.88rem;
+      color: var(--accent-2);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .exp-summary {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 12px;
+    }
+    .exp-list {
+      padding-left: 18px;
+      color: var(--text);
+      font-size: 0.92rem;
+      opacity: 0.92;
+      margin-bottom: 14px;
+    }
+    .exp-list li { margin-bottom: 6px; }
+    .tags-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .tag {
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(230, 190, 154, 0.08);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* Education */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .edu-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--accent);
+      border-radius: 18px;
+      padding: 20px 22px;
+    }
+    .edu-year {
+      font-size: 0.78rem;
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .edu-card h3 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .edu-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Skills */
+    .skills-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .skill-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+    }
+    .skill-box h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.25rem;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .skill-box p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 44px 0 56px;
+      margin-top: 28px;
+      text-align: center;
+    }
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin: 22px 0 24px;
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 840px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .edu-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      #hero-canvas { width: 300px; height: 300px; right: -60px; opacity: 0.45; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container nav-inner">
+    <a href="#" class="brand">
+      <span class="brand-monogram">RM</span>
+      <span>Rym Meddour</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#novaryx" data-i18n="nav_nov">NOVARYX</a>
+      <a href="#experiences" data-i18n="nav_exp">Expériences</a>
+      <a href="#parcours" data-i18n="nav_edu">Parcours</a>
+      <a href="#competences" data-i18n="nav_sk">Compétences</a>
+    </nav>
+    <div class="nav-controls">
+      <button class="chip-btn" id="themeToggle" type="button" title="Changer l'ambiance">◐ Ambiance</button>
+      <button class="chip-btn" id="langToggle" type="button">FR | EN</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- HERO -->
+  <div class="hero-wrap">
+    <canvas id="hero-canvas"></canvas>
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span data-i18n="hero_pill">Disponible immédiatement • Alternance IA, Data &amp; Développement</span>
+        </div>
+        <h1>
+          <span data-i18n="hero_title_1">Concevoir l’IA et le Web</span><br>
+          <span class="hero-accent" data-i18n="hero_title_2">avec sens et précision.</span>
+        </h1>
+        <p class="hero-lead" data-i18n="hero_lead">
+          Je suis <strong>Rym Meddour</strong>, étudiante en Bachelor 3 Intelligence Artificielle &amp; Data et fondatrice de <strong>NOVARYX</strong>. Entre conseil terrain (Clinique de l’IA &amp; IT), automatisation intelligente et création web sur mesure, je transforme des besoins réels en solutions claires, fiables et élégantes.
+        </p>
+        <div class="cta-group">
+          <a href="CV_Rym_Meddour.pdf" download class="btn btn-primary" data-i18n="btn_cv">Télécharger mon CV (PDF)</a>
+          <a href="https://www.linkedin.com/in/rym-m-2807b4371" target="_blank" rel="noopener" class="btn btn-glass">LinkedIn</a>
+          <a href="https://github.com/rymmeddour" target="_blank" rel="noopener" class="btn btn-glass">GitHub</a>
+        </div>
+        <div class="meta-strip">
+          <span>📍 Île-de-France</span>
+          <span>📞 +33 7 59 18 99 84</span>
+          <span>✉️ rymmeddour12@gmail.com</span>
+        </div>
+      </div>
+
+      <aside class="identity-card">
+        <div class="photo-ring">
+          <img src="rym.jpg" alt="Rym Meddour" onerror="this.style.display='none'; document.getElementById('photoFallback').style.display='grid';" />
+          <div class="photo-fallback" id="photoFallback">RM</div>
+        </div>
+        <div class="id-name">Rym Meddour</div>
+        <div class="id-role" data-i18n="id_role">IA, Data &amp; Solutions Web • Fondatrice NOVARYX</div>
+        <div class="qr-card">
+          <div id="linkedin-qr"></div>
+          <span class="qr-label" data-i18n="qr_cap">Scanner mon LinkedIn</span>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- PROJET PHARE : NOVARYX -->
+  <section id="novaryx" class="reveal">
+    <div class="sec-header">
+      <div class="sec-kicker" data-i18n="nov_kicker">Vision &amp; Création Produit</div>
+      <h2>NOVARYX &amp; NOVARYX FLOW</h2>
+    </div>
+    <div class="novaryx-banner">
+      <div class="nov-head">
+        <h3 data-i18n="nov_h3">Un deuxième cerveau numérique pensé comme un filtre humain</h3>
+        <span class="nov-tag" data-i18n="nov_badge">Fondatrice &amp; Architecte Produit</span>
+      </div>
+      <p data-i18n="nov_p">
+        Création complète d’un écosystème d’assistance personnelle conçu pour alléger la charge mentale : accueil adaptatif selon le moment de la journée, transformation des pensées en vrac en plans structurés (<strong>NOVARYX FLOW</strong>), réglage dynamique de la densité d’information et validation humaine à chaque étape clé.
+      </p>
+      <div class="tags-row" style="margin-bottom:20px;">
+        <span class="tag">Architecture IA &amp; Agents</span>
+        <span class="tag">Filtrage Contextuel</span>
+        <span class="tag">Design Interactif &amp; Three.js</span>
+        <span class="tag">HTML5 / CSS3 / JavaScript</span>
+      </div>
+      <a href="novaryx.html" class="btn btn-primary" data-i18n="nov_cta">Explorer la vitrine NOVARYX →</a>
+    </div>
+  </section>
+
+  <!-- EXPÉRIENCES PROFESSIONNELLES & TERRAIN -->
+  <section id="experiences" class="reveal">
+    <div class="sec-header">
+      <div class="sec-kicker" data-i18n="exp_kicker">Expériences Professionnelles &amp; Projets Réels</div>
+      <h2 data-i18n="exp_h2">Ce que j’ai conçu et déployé sur le terrain</h2>
+    </div>
+
+    <div class="exp-stack">
+      <!-- 1. Clinique de l'IA & Clinique IT -->
+      <article class="exp-card">
+        <div class="exp-top">
+          <h3 data-i18n="e1_title">Consultante Junior — Clinique de l’IA &amp; Clinique IT</h3>
+          <span class="exp-badge" data-i18n="e1_badge">Accompagnement &amp; Conseil</span>
+        </div>
+        <div class="exp-org" data-i18n="e1_org">Dispositif Professionnel d’École • Diagnostic, IA &amp; Support Technique</div>
+        <p class="exp-summary" data-i18n="e1_sum">
+          Intervention auprès de porteurs de projets et d’utilisateurs pour diagnostiquer leurs besoins numériques, vulgariser les usages de l’intelligence artificielle et résoudre des problématiques IT concrètes.
+        </p>
+        <ul class="exp-list">
+          <li data-i18n="e1_li1"><strong>Audit &amp; cadrage des besoins :</strong> analyse des blocages opérationnels et recommandation de solutions IA et outils numériques adaptés.</li>
+          <li data-i18n="e1_li2"><strong>Résolution IT &amp; pédagogie :</strong> diagnostic technique, accompagnement à la prise en main et traduction de concepts complexes en actions simples.</li>
+        </ul>
+        <div class="tags-row">
+          <span class="tag">Diagnostic IT</span>
+          <span class="tag">Conseil &amp; Acculturation IA</span>
+          <span class="tag">Relation Client</span>
+          <span class="tag">Résolution de problèmes</span>
+        </div>
+      </article>
+
+      <!-- 2. Site Web pour une société familiale -->
+      <article class="exp-card">
+        <div class="exp-top">
+          <h3 data-i18n="e2_title">Création de Site Web &amp; Digitalisation — Société Familiale</h3>
+          <span class="exp-badge" data-i18n="e2_badge">Projet Client Réel</span>
+        </div>
+        <div class="exp-org" data-i18n="e2_org">Conception Web de bout en bout • Identité, Structure &amp; Mise en ligne</div>
+        <p class="exp-summary" data-i18n="e2_sum">
+          Conception et développement d’un site web professionnel sur mesure pour valoriser l’activité d’une entreprise familiale, clarifier son offre et faciliter la prise de contact client.
+        </p>
+        <ul class="exp-list">
+          <li data-i18n="e2_li1"><strong>Architecture &amp; design responsive :</strong> structuration des contenus, hiérarchie visuelle moderne et navigation fluide sur mobile comme sur ordinateur.</li>
+          <li data-i18n="e2_li2"><strong>Développement &amp; déploiement :</strong> intégration complète front-end, optimisation de la lisibilité et mise en production.</li>
+        </ul>
+        <div class="tags-row">
+          <span class="tag">HTML5 / CSS3 / JS</span>
+          <span class="tag">UX / UI Design</span>
+          <span class="tag">Responsive Mobile</span>
+          <span class="tag">Livraison Client</span>
+        </div>
+      </article>
+
+      <!-- 3. Automatisation & Agents IA -->
+      <article class="exp-card">
+        <div class="exp-top">
+          <h3 data-i18n="e3_title">Automatisation de Processus &amp; Conception d’Agents IA</h3>
+          <span class="exp-badge" data-i18n="e3_badge">IA Appliquée &amp; Workflows</span>
+        </div>
+        <div class="exp-org" data-i18n="e3_org">Ingénierie de Prompts, Tri Intelligent &amp; Gain de Productivité</div>
+        <p class="exp-summary" data-i18n="e3_sum">
+          Conception de flux automatisés et d’assistants conversationnels capables de réduire les tâches répétitives, structurer l’information entrante et fiabiliser les réponses.
+        </p>
+        <ul class="exp-list">
+          <li data-i18n="e3_li1"><strong>Workflows intelligents :</strong> automatisation du tri, de la qualification et de l’orientation des demandes utilisateurs.</li>
+          <li data-i18n="e3_li2"><strong>Agent conversationnel guidé :</strong> conception de scénarios d’assistance avec vérification des informations et contrôle humain.</li>
+        </ul>
+        <div class="tags-row">
+          <span class="tag">Automatisation</span>
+          <span class="tag">Agents IA</span>
+          <span class="tag">Prompt Engineering</span>
+          <span class="tag">Structuration de flux</span>
+        </div>
+      </article>
+
+      <!-- 4. Data Analyse, BI & Infrastructures -->
+      <article class="exp-card">
+        <div class="exp-top">
+          <h3 data-i18n="e4_title">Data Analyse, Business Intelligence &amp; Déploiement Cloud/DevOps</h3>
+          <span class="exp-badge">2025 – 2026</span>
+        </div>
+        <div class="exp-org" data-i18n="e4_org">Python, SQL, Power BI, Docker &amp; Kubernetes</div>
+        <ul class="exp-list">
+          <li data-i18n="e4_li1"><strong>Analyse &amp; visualisation de données :</strong> préparation de jeux de données sous Python (Pandas, NumPy), requêtes SQL relationnelles, automatisation Excel (Power Query, macros) et tableaux de bord Power BI.</li>
+          <li data-i18n="e4_li2"><strong>Conteneurisation &amp; systèmes :</strong> déploiement d’applications multi-services avec Docker/Docker Compose, orchestration Kubernetes (Minikube) et administration Windows/Linux (Active Directory, réseaux sécurisés).</li>
+        </ul>
+        <div class="tags-row">
+          <span class="tag">Python (Pandas / NumPy)</span>
+          <span class="tag">SQL &amp; Power BI</span>
+          <span class="tag">Docker &amp; Kubernetes</span>
+          <span class="tag">Linux / Active Directory</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- PARCOURS SCOLAIRE -->
+  <section id="parcours" class="reveal">
+    <div class="sec-header">
+      <div class="sec-kicker" data-i18n="edu_kicker">Formation</div>
+      <h2 data-i18n="edu_h2">Parcours académique</h2>
+    </div>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="edu-year" data-i18n="ed1_y">En cours</div>
+        <h3 data-i18n="ed1_t">Bachelor 3 — Intelligence Artificielle &amp; Data</h3>
+        <p>Aivancity / Nexa Digital School • Île-de-France</p>
+      </div>
+      <div class="edu-card">
+        <div class="edu-year">2024 – 2025</div>
+        <h3 data-i18n="ed2_t">BTS TSSR / Bachelor 2 — Informatique, IA &amp; Data</h3>
+        <p>WEBITECH Paris — Parcours Informatique</p>
+      </div>
+      <div class="edu-card">
+        <div class="edu-year">2022 – 2024</div>
+        <h3 data-i18n="ed3_t">1ère année Ingénierie Informatique &amp; Double Licence Info / Droit</h3>
+        <p>ESTIN / Université Abderrahmane Mira</p>
+      </div>
+      <div class="edu-card">
+        <div class="edu-year" data-i18n="ed4_y">Mention Bien • 1ère de classe</div>
+        <h3 data-i18n="ed4_t">Baccalauréat Sciences Expérimentales</h3>
+        <p>Lycée Chahi Ziani Mohand Arezki</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPÉTENCES -->
+  <section id="competences" class="reveal">
+    <div class="sec-header">
+      <div class="sec-kicker" data-i18n="sk_kicker">Savoir-faire</div>
+      <h2 data-i18n="sk_h2">Compétences clés</h2>
+    </div>
+    <div class="skills-4">
+      <div class="skill-box">
+        <h3>IA &amp; Automatisation</h3>
+        <p>Agents IA, Prompt Engineering, Workflows automatisés, Python (Pandas, NumPy, Scikit-learn).</p>
+      </div>
+      <div class="skill-box">
+        <h3>Data &amp; BI</h3>
+        <p>SQL, PostgreSQL, Power BI, Visualisation de données, Excel avancé (TCD, Power Query, Macros).</p>
+      </div>
+      <div class="skill-box">
+        <h3>Création Web</h3>
+        <p>HTML5, CSS3, JavaScript, Three.js, Flask, UX/UI moderne, Git &amp; GitHub Pages.</p>
+      </div>
+      <div class="skill-box">
+        <h3>Systèmes &amp; DevOps</h3>
+        <p>Docker, Kubernetes, Linux, Windows Server, Active Directory, Virtualisation &amp; Réseaux.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <h2 data-i18n="ft_h2">Construisons la suite ensemble</h2>
+    <p style="color:var(--muted);max-width:54ch;margin:10px auto 0;" data-i18n="ft_p">
+      Disponible immédiatement en Île-de-France pour une alternance en IA, Data, Automatisation ou Développement Web.
+    </p>
+    <div class="footer-actions">
+      <a href="tel:+33759189984" class="btn btn-glass">📞 +33 7 59 18 99 84</a>
+      <a href="mailto:rymmeddour12@gmail.com" class="btn btn-glass">✉️ rymmeddour12@gmail.com</a>
+      <a href="https://www.linkedin.com/in/rym-m-2807b4371" target="_blank" rel="noopener" class="btn btn-primary">LinkedIn</a>
+      <a href="CV_Rym_Meddour.pdf" download class="btn btn-glass" data-i18n="btn_cv">Télécharger mon CV (PDF)</a>
+    </div>
+    <p style="color:var(--muted);font-size:0.82rem;">© 2026 Rym Meddour — Portfolio</p>
+  </div>
+</footer>
+
+<script>
+  // 1. Generate LinkedIn QR Code
+  new QRCode(document.getElementById("linkedin-qr"), {
+    text: "https://www.linkedin.com/in/rym-m-2807b4371",
+    width: 132,
+    height: 132,
+    colorDark: "#141118",
+    colorLight: "#ffffff",
+    correctLevel: QRCode.CorrectLevel.M
+  });
+
+  // 2. Subtle Three.js Champagne & Velvet Glass Sphere in Hero
+  (function initHero3D() {
+    const canvas = document.getElementById("hero-canvas");
+    if (!canvas || typeof THREE === "undefined") return;
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+    camera.position.z = 5.2;
+
+    const group = new THREE.Group();
+    scene.add(group);
+
+    // Wireframe geodesic halo
+    const geoOuter = new THREE.IcosahedronGeometry(1.65, 2);
+    const matOuter = new THREE.MeshBasicMaterial({
+      color: 0xe6be9a,
+      wireframe: true,
+      transparent: true,
+      opacity: 0.22
+    });
+    const outerMesh = new THREE.Mesh(geoOuter, matOuter);
+    group.add(outerMesh);
+
+    // Inner luminous core
+    const geoInner = new THREE.SphereGeometry(0.95, 32, 32);
+    const matInner = new THREE.MeshStandardMaterial({
+      color: 0xd89a9e,
+      roughness: 0.28,
+      metalness: 0.35,
+      transparent: true,
+      opacity: 0.72
+    });
+    const innerMesh = new THREE.Mesh(geoInner, matInner);
+    group.add(innerMesh);
+
+    // Orbiting ring
+    const ringGeo = new THREE.TorusGeometry(2.15, 0.015, 16, 100);
+    const ringMat = new THREE.MeshBasicMaterial({ color: 0xe6be9a, transparent: true, opacity: 0.35 });
+    const ring = new THREE.Mesh(ringGeo, ringMat);
+    ring.rotation.x = 1.15;
+    ring.rotation.y = 0.35;
+    group.add(ring);
+
+    const light1 = new THREE.PointLight(0xf3d5b5, 2.2, 20);
+    light1.position.set(4, 4, 5);
+    scene.add(light1);
+
+    const light2 = new THREE.PointLight(0xd89a9e, 1.6, 20);
+    light2.position.set(-4, -3, 3);
+    scene.add(light2);
+
+    let t = 0;
+    function animate() {
+      requestAnimationFrame(animate);
+      t += 0.006;
+      outerMesh.rotation.y = t * 0.6;
+      outerMesh.rotation.x = Math.sin(t * 0.5) * 0.25;
+      innerMesh.scale.setScalar(1 + Math.sin(t * 2) * 0.04);
+      ring.rotation.z = t * 0.4;
+      renderer.render(scene, camera);
+    }
+    animate();
+  })();
+
+  // 3. Scroll Reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add("visible");
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+  // 4. Mood Toggle (Dark Obsidian vs Warm Cream)
+  document.getElementById("themeToggle").addEventListener("click", () => {
+    document.body.classList.toggle("light-mode");
+  });
+
+  // 5. Bilingual FR / EN
+  const i18n = {
+    fr: {
+      nav_nov: "NOVARYX",
+      nav_exp: "Expériences",
+      nav_edu: "Parcours",
+      nav_sk: "Compétences",
+      hero_pill: "Disponible immédiatement • Alternance IA, Data & Développement",
+      hero_title_1: "Concevoir l’IA et le Web",
+      hero_title_2: "avec sens et précision.",
+      hero_lead: "Je suis <strong>Rym Meddour</strong>, étudiante en Bachelor 3 Intelligence Artificielle &amp; Data et fondatrice de <strong>NOVARYX</strong>. Entre conseil terrain (Clinique de l’IA &amp; IT), automatisation intelligente et création web sur mesure, je transforme des besoins réels en solutions claires, fiables et élégantes.",
+      btn_cv: "Télécharger mon CV (PDF)",
+      id_role: "IA, Data & Solutions Web • Fondatrice NOVARYX",
+      qr_cap: "Scanner mon LinkedIn",
+      nov_kicker: "Vision & Création Produit",
+      nov_h3: "Un deuxième cerveau numérique pensé comme un filtre humain",
+      nov_badge: "Fondatrice & Architecte Produit",
+      nov_p: "Création complète d’un écosystème d’assistance personnelle conçu pour alléger la charge mentale : accueil adaptatif selon le moment de la journée, transformation des pensées en vrac en plans structurés (<strong>NOVARYX FLOW</strong>), réglage dynamique de la densité d’information et validation humaine à chaque étape clé.",
+      nov_cta: "Explorer la vitrine NOVARYX →",
+      exp_kicker: "Expériences Professionnelles & Projets Réels",
+      exp_h2: "Ce que j’ai conçu et déployé sur le terrain",
+      e1_title: "Consultante Junior — Clinique de l’IA & Clinique IT",
+      e1_badge: "Accompagnement & Conseil",
+      e1_org: "Dispositif Professionnel d’École • Diagnostic, IA & Support Technique",
+      e1_sum: "Intervention auprès de porteurs de projets et d’utilisateurs pour diagnostiquer leurs besoins numériques, vulgariser les usages de l’intelligence artificielle et résoudre des problématiques IT concrètes.",
+      e1_li1: "<strong>Audit & cadrage des besoins :</strong> analyse des blocages opérationnels et recommandation de solutions IA et outils numériques adaptés.",
+      e1_li2: "<strong>Résolution IT & pédagogie :</strong> diagnostic technique, accompagnement à la prise en main et traduction de concepts complexes en actions simples.",
+      e2_title: "Création de Site Web & Digitalisation — Société Familiale",
+      e2_badge: "Projet Client Réel",
+      e2_org: "Conception Web de bout en bout • Identité, Structure & Mise en ligne",
+      e2_sum: "Conception et développement d’un site web professionnel sur mesure pour valoriser l’activité d’une entreprise familiale, clarifier son offre et faciliter la prise de contact client.",
+      e2_li1: "<strong>Architecture & design responsive :</strong> structuration des contenus, hiérarchie visuelle moderne et navigation fluide sur mobile comme sur ordinateur.",
+      e2_li2: "<strong>Développement & déploiement :</strong> intégration complète front-end, optimisation de la lisibilité et mise en production.",
+      e3_title: "Automatisation de Processus & Conception d’Agents IA",
+      e3_badge: "IA Appliquée & Workflows",
+      e3_org: "Ingénierie de Prompts, Tri Intelligent & Gain de Productivité",
+      e3_sum: "Conception de flux automatisés et d’assistants conversationnels capables de réduire les tâches répétitives, structurer l’information entrante et fiabiliser les réponses.",
+      e3_li1: "<strong>Workflows intelligents :</strong> automatisation du tri, de la qualification et de l’orientation des demandes utilisateurs.",
+      e3_li2: "<strong>Agent conversationnel guidé :</strong> conception de scénarios d’assistance avec vérification des informations et contrôle humain.",
+      e4_title: "Data Analyse, Business Intelligence & Déploiement Cloud/DevOps",
+      e4_org: "Python, SQL, Power BI, Docker & Kubernetes",
+      e4_li1: "<strong>Analyse & visualisation de données :</strong> préparation de jeux de données sous Python (Pandas, NumPy), requêtes SQL relationnelles, automatisation Excel (Power Query, macros) et tableaux de bord Power BI.",
+      e4_li2: "<strong>Conteneurisation & systèmes :</strong> déploiement d’applications multi-services avec Docker/Docker Compose, orchestration Kubernetes (Minikube) et administration Windows/Linux (Active Directory, réseaux sécurisés).",
+      edu_kicker: "Formation",
+      edu_h2: "Parcours académique",
+      ed1_y: "En cours",
+      ed1_t: "Bachelor 3 — Intelligence Artificielle & Data",
+      ed2_t: "BTS TSSR / Bachelor 2 — Informatique, IA & Data",
+      ed3_t: "1ère année Ingénierie Informatique & Double Licence Info / Droit",
+      ed4_y: "Mention Bien • 1ère de classe",
+      ed4_t: "Baccalauréat Sciences Expérimentales",
+      sk_kicker: "Savoir-faire",
+      sk_h2: "Compétences clés",
+      ft_h2: "Construisons la suite ensemble",
+      ft_p: "Disponible immédiatement en Île-de-France pour une alternance en IA, Data, Automatisation ou Développement Web."
+    },
+    en: {
+      nav_nov: "NOVARYX",
+      nav_exp: "Experience",
+      nav_edu: "Education",
+      nav_sk: "Skills",
+      hero_pill: "Available Immediately • AI, Data & Web Work-Study",
+      hero_title_1: "Designing AI & the Web",
+      hero_title_2: "with clarity and purpose.",
+      hero_lead: "I'm <strong>Rym Meddour</strong>, a Bachelor 3 Artificial Intelligence &amp; Data student and founder of <strong>NOVARYX</strong>. From hands-on consulting (AI Clinic &amp; IT Clinic) to workflow automation and bespoke web development, I turn real business needs into clear, reliable, and refined digital solutions.",
+      btn_cv: "Download Resume (PDF)",
+      id_role: "AI, Data & Web Solutions • Founder of NOVARYX",
+      qr_cap: "Scan my LinkedIn",
+      nov_kicker: "Vision & Product Design",
+      nov_h3: "A digital second brain built as a human-centered filter",
+      nov_badge: "Founder & Product Architect",
+      nov_p: "End-to-end design of a personal AI ecosystem created to reduce mental load: time-aware greeting, turning scattered ideas into structured plans (<strong>NOVARYX FLOW</strong>), adaptive information depth, and human-in-the-loop validation.",
+      nov_cta: "Explore NOVARYX showcase →",
+      exp_kicker: "Professional Experience & Real-World Projects",
+      exp_h2: "What I have built and delivered",
+      e1_title: "Junior Consultant — AI Clinic & IT Clinic",
+      e1_badge: "Advisory & Diagnostics",
+      e1_org: "School Professional Consulting Lab • AI Strategy & IT Support",
+      e1_sum: "Advised project owners and end-users to diagnose digital challenges, demystify practical AI workflows, and resolve concrete IT issues.",
+      e1_li1: "<strong>Needs audit & scoping:</strong> analyzed operational bottlenecks and recommended tailored AI and digital tools.",
+      e1_li2: "<strong>IT troubleshooting & onboarding:</strong> hands-on technical diagnostics and translating complex concepts into clear action steps.",
+      e2_title: "Web Design & Digitalization — Family Business",
+      e2_badge: "Real Client Delivery",
+      e2_org: "End-to-End Web Development • Structure, Design & Deployment",
+      e2_sum: "Designed and built a custom business website to showcase a family company's services, structure its value proposition, and streamline client inquiries.",
+      e2_li1: "<strong>Responsive architecture & UI:</strong> structured content, modern visual hierarchy, and seamless mobile/desktop navigation.",
+      e2_li2: "<strong>Front-end development & launch:</strong> complete integration, readability optimization, and production deployment.",
+      e3_title: "Process Automation & Conversational AI Agents",
+      e3_badge: "Applied AI & Workflows",
+      e3_org: "Prompt Engineering, Smart Routing & Productivity",
+      e3_sum: "Built automated workflows and conversational assistants to cut repetitive tasks, structure incoming requests, and ensure reliable answers.",
+      e3_li1: "<strong>Intelligent workflows:</strong> automated classification, qualification, and routing of incoming user requests.",
+      e3_li2: "<strong>Guided AI assistant:</strong> structured support flows with data verification and human oversight.",
+      e4_title: "Data Analysis, Business Intelligence & Cloud/DevOps",
+      e4_org: "Python, SQL, Power BI, Docker & Kubernetes",
+      e4_li1: "<strong>Data analysis & BI:</strong> data wrangling with Python (Pandas, NumPy), relational SQL queries, Excel automation (Power Query, macros), and Power BI dashboards.",
+      e4_li2: "<strong>Containers & systems:</strong> multi-service deployments with Docker/Docker Compose, Kubernetes orchestration (Minikube), and Windows/Linux administration (Active Directory, secure networks).",
+      edu_kicker: "Education",
+      edu_h2: "Academic Background",
+      ed1_y: "In Progress",
+      ed1_t: "Bachelor 3 — Artificial Intelligence & Data",
+      ed2_t: "BTS TSSR / Bachelor 2 — Computer Science, AI & Data",
+      ed3_t: "1st Year Computer Engineering & Double Degree CS / Law",
+      ed4_y: "Honors • Top of Class",
+      ed4_t: "Scientific Baccalaureate",
+      sk_kicker: "Expertise",
+      sk_h2: "Core Competencies",
+      ft_h2: "Let's build what's next together",
+      ft_p: "Available immediately in Île-de-France for an apprenticeship in AI, Data, Automation, or Web Development."
+    }
+  };
+
+  let lang = "fr";
+  document.getElementById("langToggle").addEventListener("click", () => {
+    lang = lang === "fr" ? "en" : "fr";
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const k = el.getAttribute("data-i18n");
+      if (i18n[lang][k]) el.innerHTML = i18n[lang][k];
+    });
+  });
+</script>
+</body>
+</html>
